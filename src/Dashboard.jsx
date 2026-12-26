@@ -1,0 +1,90 @@
+import { useState } from 'react';
+import { Navigate, useNavigate } from 'react-router-dom';
+import { useAuth } from './AuthContext.jsx';
+import './Auth.css';
+
+export default function Dashboard() {
+  const { currentUser, logout } = useAuth();
+  const navigate = useNavigate();
+  const [error, setError] = useState('');
+
+  const features = [
+    'Smart Scholarships Matching',
+    'Smart Deadline Tracker',
+    'AI Document Readiness Checker',
+    'Multilingual AI Chatbot',
+    'Eligibility Checker'
+  ];
+
+  async function handleLogout() {
+    try {
+      await logout();
+      navigate('/login', { replace: true });
+    } catch {
+      setError('Logout failed. Please try again.');
+    }
+  }
+
+  if (!currentUser) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return (
+    <div className="auth-page">
+      <div
+        className="auth-card"
+        style={{ width: '100%', maxWidth: '850px' }}
+      >
+        <h1>🎓 ScholarAI Dashboard</h1>
+
+        <h2>
+          Welcome, {currentUser.displayName || 'Student'}!
+        </h2>
+
+        <p>{currentUser.email}</p>
+
+        <p>
+          Your scholarship journey starts here.
+        </p>
+
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns:
+            'repeat(auto-fit, minmax(220px, 1fr))',
+          gap: '16px',
+          margin: '25px 0'
+        }}>
+          {features.map((feature) => (
+            <button
+              key={feature}
+              onClick={() => navigate('/#features')}
+              style={{
+                padding: '22px',
+                borderRadius: '12px',
+                background: '#252052',
+                border: '1px solid #8b5cf6',
+                color: 'white',
+                cursor: 'pointer'
+              }}
+            >
+              {feature}
+            </button>
+          ))}
+        </div>
+
+        {error && <p role="alert">{error}</p>}
+
+        <button onClick={() => navigate('/')}>
+          Back to Homepage
+        </button>
+
+        <button
+          onClick={handleLogout}
+          style={{ marginTop: '15px' }}
+        >
+          Logout
+        </button>
+      </div>
+    </div>
+  );
+}

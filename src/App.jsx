@@ -3,7 +3,11 @@ import './App.css';
 import hero from './assets/hero-illustration.webp';
 import laptop from './assets/readiness-laptop.webp';
 import logo from './assets/logo.svg';
-
+import { Routes, Route, useNavigate } from 'react-router-dom';
+import Login from './Login.jsx';
+import Signup from './Signup.jsx';
+import { useAuth } from './AuthContext.jsx';
+import Dashboard from './Dashboard.jsx';
 const features = [
  ['search','Smart Scholarships Matching','Find the best scholarships for your profile.','Explore Scholarships'],
  ['calendar','Smart Deadline Tracker','Never miss important deadlines.','Deadline Tracker'],
@@ -18,6 +22,8 @@ function Icon({name}) {
 }
 function Brand(){return <a className="brand" href="#home"><img src={logo} alt=""/>ScholarAI</a>}
 function App(){
+    const navigate = useNavigate();
+const auth = useAuth();
  const [menu,setMenu]=useState(false),[panel,setPanel]=useState(''),[checks,setChecks]=useState([false,false,false,false,false]),[level,setLevel]=useState('School'),[language,setLanguage]=useState('English'),[question,setQuestion]=useState(''),[reply,setReply]=useState(''),[notice,setNotice]=useState('');
  const dialog=useRef(null);
  function open(name){setMenu(false);setNotice('');setReply('');setPanel(name);}
@@ -45,4 +51,13 @@ function App(){
  {notice&&<p className="result" role="status">{notice}</p>}</div></dialog>
  </div>;
 }
-export default App;
+export default function AppRoutes() {
+  return (
+    <Routes>
+      <Route path="/" element={<App />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/signup" element={<Signup />} />
+      <Route path="/dashboard" element={<Dashboard />} />
+    </Routes>
+  );
+}
