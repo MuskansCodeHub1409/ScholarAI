@@ -82,7 +82,9 @@ onClick={() => navigate(
     ? '/document-readiness'
     : feature === 'Multilingual AI Chatbot'
     ? '/chatbot'
-    : '/#features'
+   : feature === 'Eligibility Checker'
+? '/eligibility-checker'
+: '/#features'
 )}
 
               style={{

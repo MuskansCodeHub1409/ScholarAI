@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import EligibilityChecker from './EligibilityChecker';
 import Chatbot from './Chatbot.jsx';
 import DocumentReadiness from './DocumentReadiness.jsx';
 import DeadlineTracker from './DeadlineTracker';
@@ -69,6 +70,10 @@ export default function AppRoutes() {
       <Route path="/deadline-tracker" element={currentUser ? <DeadlineTracker /> : <Navigate to="/login" replace />} />
 <Route path="/document-readiness" element={currentUser ? <DocumentReadiness /> : <Navigate to="/login" />} />
 <Route path="/chatbot" element={currentUser ? <Chatbot /> : <Navigate to="/login" />} />
+<Route
+  path="/eligibility-checker"
+  element={currentUser ? <EligibilityChecker /> : <Navigate to="/login" />}
+/>
 </Routes>
   );
 }
