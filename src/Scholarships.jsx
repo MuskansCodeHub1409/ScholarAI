@@ -62,8 +62,7 @@ export default function Scholarships() {
         </p>
 
         <div className="sch-notice">
-          Demo mode: All scholarships are fictional.
-          Use fictional student information only.
+         Explore collected scholarship opportunities. Verify eligibility, deadlines and application details on official websites. Use sample student information for this demo.
         </div>
 
         <div className="sch-filters">
@@ -124,16 +123,15 @@ export default function Scholarships() {
                 <p>{item.provider}</p>
 
                 <h3>
-                  ₹{item.amount.toLocaleString("en-IN")}
+                  {typeof item.amount === "number" ? `₹${item.amount.toLocaleString("en-IN")}` : item.amount}
                 </h3>
 
                 <p>{item.description}</p>
 
-                <p>Minimum Marks: {item.minMarks}%</p>
+                <p>Minimum Marks: {typeof item.minMarks === "number" ? `${item.minMarks}%` : item.minMarks}</p>
 
                 <p>
-                  Maximum Income: ₹
-                  {item.maxIncome.toLocaleString("en-IN")}
+                 Maximum Income: {typeof item.maxIncome === "number" ? `₹${item.maxIncome.toLocaleString("en-IN")}` : item.maxIncome}
                 </p>
 
                 <p>Deadline: {item.deadline}</p>
