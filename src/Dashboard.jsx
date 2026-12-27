@@ -72,13 +72,17 @@ export default function Dashboard() {
           {features.map((feature) => (
             <button
               key={feature}
-             onClick={() => navigate(
+             
+onClick={() => navigate(
   feature === 'Smart Scholarships Matching'
     ? '/scholarships'
     : feature === 'Smart Deadline Tracker'
     ? '/deadline-tracker'
+    : feature === 'AI Document Readiness Checker'
+    ? '/document-readiness'
     : '/#features'
 )}
+
               style={{
                 padding: '22px',
                 borderRadius: '12px',
