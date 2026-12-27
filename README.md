@@ -146,3 +146,37 @@ Developed collaboratively by a four-member hackathon team with a vision to make 
 ---
 
 **ScholarAI — Connecting Students with Opportunities.**
+
+---
+
+## 📸 Project Screenshots
+
+### 1. Homepage
+![Homepage](screenshots/homepage.jpeg)
+
+### 2. Login Page
+![Login](screenshots/login.jpeg)
+
+### 3. Sign Up Page
+![Signup](screenshots/signup.jpeg)
+
+### 4. Student Dashboard
+![Dashboard](screenshots/dashboard.jpeg)
+
+### 5. Student Profile
+![Profile](screenshots/profile.jpeg)
+
+### 6. Smart Scholarship Matching
+![Scholarships](screenshots/scholarships.jpeg)
+
+### 7. Eligibility Checker
+![Eligibility](screenshots/eligibility.jpeg)
+
+### 8. Smart Deadline Tracker
+![Deadline](screenshots/deadline.jpeg)
+
+### 9. Document Readiness Tracker
+![Documents](screenshots/document.jpeg)
+
+### 10. Multilingual AI Chatbot
+![Chatbot](screenshots/chatbot.jpeg)
