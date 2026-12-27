@@ -1,0 +1,119 @@
+.sp-page {
+  min-height: 100vh;
+  padding: 50px 20px;
+  background: linear-gradient(
+    135deg, #080b1c, #1b1035, #100b24
+  );
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.sp-card {
+  width: 100%;
+  max-width: 850px;
+  padding: 35px;
+  background: rgba(25, 20, 50, 0.95);
+  border: 1px solid #7046b5;
+  border-radius: 24px;
+  box-shadow: 0 0 35px rgba(139, 92, 246, 0.2);
+  box-sizing: border-box;
+}
+
+.sp-card h1 {
+  font-size: 36px;
+  color: #c4a5ff;
+  margin: 20px 0 10px;
+}
+
+.sp-subtitle {
+  color: #b8b5cc;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.sp-notice {
+  color: #d8c8ff;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.sp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.sp-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+  color: #e4dcff;
+}
+
+.sp-grid input,
+.sp-grid select {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #59417f;
+  background: #100e24;
+  color: white;
+  font-size: 15px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.sp-grid input:focus,
+.sp-grid select:focus {
+  border-color: #a78bfa;
+  box-shadow: 0 0 10px rgba(167, 139, 250, 0.3);
+}
+
+.sp-save {
+  width: 100%;
+  padding: 15px;
+  margin-top: 30px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #7c3aed, #9333ea);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sp-save:hover {
+  background: #8b5cf6;
+}
+
+.sp-back {
+  background: transparent;
+  border: none;
+  color: #c4a5ff;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.sp-success {
+  color: #86efac;
+  text-align: center;
+  margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+  .sp-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sp-card {
+    padding: 22px;
+  }
+
+  .sp-card h1 {
+    font-size: 28px;
+  }
+}

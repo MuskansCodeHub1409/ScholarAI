@@ -3,11 +3,12 @@ import './App.css';
 import hero from './assets/hero-illustration.webp';
 import laptop from './assets/readiness-laptop.webp';
 import logo from './assets/logo.svg';
-import { Routes, Route, useNavigate } from 'react-router-dom';
+import { Routes, Route, useNavigate, Navigate } from 'react-router-dom';
 import Login from './Login.jsx';
 import Signup from './Signup.jsx';
 import { useAuth } from './AuthContext.jsx';
 import Dashboard from './Dashboard.jsx';
+import StudentProfile from './StudentProfile.jsx';
 const features = [
  ['search','Smart Scholarships Matching','Find the best scholarships for your profile.','Explore Scholarships'],
  ['calendar','Smart Deadline Tracker','Never miss important deadlines.','Deadline Tracker'],
@@ -52,12 +53,14 @@ const auth = useAuth();
  </div>;
 }
 export default function AppRoutes() {
+    const { currentUser } = useAuth();
   return (
     <Routes>
       <Route path="/" element={<App />} />
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<Signup />} />
       <Route path="/dashboard" element={<Dashboard />} />
+      <Route path="/student-profile" element={currentUser ? <StudentProfile /> : <Navigate to="/login" replace />} />
     </Routes>
   );
 }

@@ -46,7 +46,22 @@ export default function Dashboard() {
         <p>
           Your scholarship journey starts here.
         </p>
-
+        <button
+        onClick={() => navigate('/student-profile')}
+        style={{
+            width: '100%',
+            padding: '15px',
+            marginTop: '20px',
+            borderRadius: '12px',
+            background: 'linear-gradient(90deg, #7c3aed, #9333ea)',
+            color: 'white',
+            border: 'none',
+            fontWeight: '600',
+            cursor: 'pointer'
+        }}
+        >
+        Complete Your Profile
+        </button>
         <div style={{
           display: 'grid',
           gridTemplateColumns:
