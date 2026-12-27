@@ -1,0 +1,158 @@
+.sch-page {
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #080b1c, #1b1035);
+  color: white;
+  box-sizing: border-box;
+}
+
+.sch-container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.sch-back {
+  background: transparent;
+  border: none;
+  color: #c4b5fd;
+  cursor: pointer;
+  padding: 10px 0;
+}
+
+.sch-container h1 {
+  color: #c4b5fd;
+  font-size: 36px;
+  margin: 20px 0 10px;
+}
+
+.sch-subtitle {
+  color: #b8b5cc;
+  margin-bottom: 20px;
+}
+
+.sch-notice {
+  padding: 12px;
+  border: 1px solid #7046b5;
+  border-radius: 10px;
+  color: #d8c8ff;
+  margin-bottom: 20px;
+}
+
+.sch-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.sch-filters input,
+.sch-filters select {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #7046b5;
+  border-radius: 10px;
+  background: #15112d;
+  color: white;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.sch-count {
+  color: #c4b5fd;
+  margin-bottom: 20px;
+}
+
+.sch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+}
+
+.sch-card {
+  background: #191432;
+  border: 1px solid #7046b5;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 0 20px #8b5cf620;
+}
+
+.sch-card:hover {
+  border-color: #a78bfa;
+  box-shadow: 0 0 25px #8b5cf640;
+}
+
+.sch-tag {
+  display: inline-block;
+  background: #35215e;
+  color: #d8b4fe;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.sch-card h2 {
+  font-size: 21px;
+  margin: 15px 0;
+  color: #ede9fe;
+}
+
+.sch-card h3 {
+  color: #86efac;
+  font-size: 26px;
+  margin: 15px 0;
+}
+
+.sch-card p {
+  color: #c5c0d8;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 8px 0;
+}
+
+.sch-match {
+  color: #86efac;
+  margin-top: 20px;
+}
+
+.sch-progress {
+  height: 8px;
+  background: #33274e;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.sch-progress div {
+  height: 100%;
+  background: linear-gradient(90deg, #7c3aed, #22c55e);
+  border-radius: 10px;
+}
+
+.sch-apply {
+  width: 100%;
+  margin-top: 20px;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  background: #6d28d9;
+  color: white;
+}
+
+.sch-apply:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .sch-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .sch-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sch-container h1 {
+    font-size: 28px;
+  }
+}

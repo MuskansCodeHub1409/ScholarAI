@@ -9,6 +9,7 @@ import Signup from './Signup.jsx';
 import { useAuth } from './AuthContext.jsx';
 import Dashboard from './Dashboard.jsx';
 import StudentProfile from './StudentProfile.jsx';
+import Scholarships from './Scholarships.jsx';
 const features = [
  ['search','Smart Scholarships Matching','Find the best scholarships for your profile.','Explore Scholarships'],
  ['calendar','Smart Deadline Tracker','Never miss important deadlines.','Deadline Tracker'],
@@ -61,6 +62,7 @@ export default function AppRoutes() {
       <Route path="/signup" element={<Signup />} />
       <Route path="/dashboard" element={<Dashboard />} />
       <Route path="/student-profile" element={currentUser ? <StudentProfile /> : <Navigate to="/login" replace />} />
+      <Route path="/scholarships" element={currentUser ? <Scholarships /> : <Navigate to="/login" replace />} />
     </Routes>
   );
 }
