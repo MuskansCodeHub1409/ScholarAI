@@ -103,16 +103,37 @@ onClick={() => navigate(
 
         {error && <p role="alert">{error}</p>}
 
-        <button onClick={() => navigate('/')}>
-          Back to Homepage
-        </button>
-
         <button
-          onClick={handleLogout}
-          style={{ marginTop: '15px' }}
-        >
-          Logout
-        </button>
+  onClick={() => navigate('/')}
+  style={{
+    background: '#4338ca',
+    color: '#ffffff',
+    padding: '12px 24px',
+    borderRadius: '10px',
+    border: 'none',
+    fontWeight: 'bold',
+    cursor: 'pointer',
+    margin: '10px'
+  }}
+>
+  Back to Homepage
+</button>
+
+<button
+  onClick={handleLogout}
+  style={{
+    background: '#b91c1c',
+    color: '#ffffff',
+    padding: '12px 24px',
+    borderRadius: '10px',
+    border: 'none',
+    fontWeight: 'bold',
+    cursor: 'pointer',
+    margin: '10px'
+  }}
+>
+  Logout
+</button>
       </div>
     </div>
   );

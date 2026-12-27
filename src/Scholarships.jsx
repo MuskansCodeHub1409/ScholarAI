@@ -148,12 +148,22 @@ export default function Scholarships() {
                   </div>
                 )}
 
-                <button
-                  className="sch-apply"
-                  disabled
-                >
-                  Apply Now — Demo Only
-                </button>
+               <button
+  className="sch-apply"
+  disabled={!/^https?:\/\//i.test(item.link?.trim() || '')}
+  onClick={() =>
+    window.open(item.link.trim(), '_blank', 'noopener,noreferrer')
+  }
+  style={{
+    background: '#4338ca',
+    color: '#ffffff',
+    cursor: 'pointer'
+  }}
+>
+  {/^https?:\/\//i.test(item.link?.trim() || '')
+    ? 'Apply Now'
+    : 'Link Not Available'}
+</button>
 
               </div>
             );
