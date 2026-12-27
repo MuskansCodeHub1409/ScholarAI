@@ -3,50 +3,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './EligibilityChecker.css';
 
-const scholarships = [
-  {
-    name: 'School Excellence Scholarship',
-    level: 'School',
-    minMarks: 60,
-    maxIncome: 250000,
-    amount: 20000
-  },
-  {
-    name: 'Young Scholars Support',
-    level: 'School',
-    minMarks: 50,
-    maxIncome: 200000,
-    amount: 15000
-  },
-  {
-    name: 'Undergraduate Merit Scholarship',
-    level: 'Undergraduate',
-    minMarks: 75,
-    maxIncome: 500000,
-    amount: 50000
-  },
-  {
-    name: 'Future Engineers Scholarship',
-    level: 'Undergraduate',
-    minMarks: 80,
-    maxIncome: 600000,
-    amount: 75000
-  },
-  {
-    name: 'Higher Education Scholarship',
-    level: 'Postgraduate',
-    minMarks: 65,
-    maxIncome: 400000,
-    amount: 60000
-  },
-  {
-    name: 'Postgraduate Excellence Scholarship',
-    level: 'Postgraduate',
-    minMarks: 75,
-    maxIncome: 500000,
-    amount: 100000
-  }
-];
+import scholarships from './scholarshipData';
 
 export default function EligibilityChecker() {
   const navigate = useNavigate();
@@ -64,17 +21,19 @@ export default function EligibilityChecker() {
       .map((scholarship) => {
         const reasons = [];
 
-        if (Number(marks) < scholarship.minMarks) {
-          reasons.push(
-            `Minimum marks required: ${scholarship.minMarks}%`
-          );
-        }
+       if (typeof scholarship.minMarks !== 'number' ||
+    !Number.isFinite(scholarship.minMarks)) {
+  reasons.push(`Verify marks criteria: ${scholarship.minMarks}`);
+} else if (Number(marks) < scholarship.minMarks) {
+  reasons.push(`Minimum marks required: ${scholarship.minMarks}%`);
+}
 
-        if (Number(income) > scholarship.maxIncome) {
-          reasons.push(
-            `Maximum family income: ₹${scholarship.maxIncome.toLocaleString('en-IN')}`
-          );
-        }
+if (typeof scholarship.maxIncome !== 'number' ||
+    !Number.isFinite(scholarship.maxIncome)) {
+  reasons.push(`Verify income criteria: ${scholarship.maxIncome}`);
+} else if (Number(income) > scholarship.maxIncome) {
+  reasons.push(`Maximum family income: ₹${scholarship.maxIncome.toLocaleString('en-IN')}`);
+}
 
         return {
           ...scholarship,
@@ -210,14 +169,14 @@ export default function EligibilityChecker() {
 
               <div>
                 <strong>{eligibleCount}</strong>
-                <span>Eligible</span>
+                <span>Preliminary Match</span>
               </div>
 
               <div>
                 <strong>
                   {results.length - eligibleCount}
                 </strong>
-                <span>Not Eligible</span>
+                <span>Review Required</span>
               </div>
             </div>
 
@@ -235,28 +194,27 @@ export default function EligibilityChecker() {
                     }
                   >
                     {scholarship.eligible
-                      ? 'Eligible'
-                      : 'Not Eligible'}
+                      ? 'Priliminary Match'
+                      : 'Review Required'}
                   </span>
 
                   <h3>{scholarship.name}</h3>
 
                   <h2 className="ec-amount">
-                    ₹{scholarship.amount.toLocaleString('en-IN')}
+                   {typeof scholarship.amount === 'number' ? `₹${scholarship.amount.toLocaleString('en-IN')}` : (scholarship.amount ?? 'Check official website')}
                   </h2>
 
                   <p>
-                    Minimum Marks: {scholarship.minMarks}%
+                    Minimum Marks: {typeof scholarship.minMarks === 'number' ? `${scholarship.minMarks}%` : (scholarship.minMarks ?? 'Check official criteria')}
                   </p>
 
                   <p>
-                    Income Limit: ₹
-                    {scholarship.maxIncome.toLocaleString('en-IN')}
+                   Income Limit: {typeof scholarship.maxIncome === 'number' ? `₹${scholarship.maxIncome.toLocaleString('en-IN')}` : (scholarship.maxIncome ?? 'Check official criteria')}
                   </p>
 
                   {scholarship.eligible ? (
                     <p className="ec-success">
-                      You meet the sample eligibility criteria.
+                      Preliminary match. Verify all eligibility criteria on the official website.
                     </p>
                   ) : (
                     <ul>

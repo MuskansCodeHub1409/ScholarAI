@@ -32,7 +32,33 @@ function App(){
 const auth = useAuth();
  const [menu,setMenu]=useState(false),[panel,setPanel]=useState(''),[checks,setChecks]=useState([false,false,false,false,false]),[level,setLevel]=useState('School'),[language,setLanguage]=useState('English'),[question,setQuestion]=useState(''),[reply,setReply]=useState(''),[notice,setNotice]=useState('');
  const dialog=useRef(null);
- function open(name){setMenu(false);setNotice('');setReply('');setPanel(name);}
+ function open(name) {
+  setMenu(false);
+
+  const routes = {
+    'Login': '/login',
+'Sign Up': '/signup',
+'Signup': '/signup',
+    'Eligibility Checker': '/eligibility-checker',
+    'Explore Scholarships': '/scholarships',
+    'Smart Scholarships Matching': '/scholarships',
+    'Deadline Tracker': '/deadline-tracker',
+    'Smart Deadline Tracker': '/deadline-tracker',
+    'Scholarship Readiness': '/document-readiness',
+    'AI Document Readiness Tracker': '/document-readiness',
+    'AI Chatbot': '/chatbot',
+    'Multilingual AI Chatbot': '/chatbot'
+  };
+
+  if (routes[name]) {
+    navigate(routes[name]);
+    return;
+  }
+
+  setNotice('');
+  setReply('');
+  setPanel(name);
+}
  useEffect(()=>{if(panel && !dialog.current.open) dialog.current.showModal();},[panel]);
  function close(){dialog.current.close();setPanel('');}
  const score=checks.filter(Boolean).length*20;
