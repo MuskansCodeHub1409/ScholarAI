@@ -80,6 +80,8 @@ onClick={() => navigate(
     ? '/deadline-tracker'
     : feature === 'AI Document Readiness Checker'
     ? '/document-readiness'
+    : feature === 'Multilingual AI Chatbot'
+    ? '/chatbot'
     : '/#features'
 )}
 
