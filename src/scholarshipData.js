@@ -34,7 +34,9 @@ function normalizeData(data, level, prefix) {
 
       documents: item['Required Documents'] || 'Check official website',
 
-      link: item['Official Website / Apply Link'] || '',
+      link: String(item['Official Website / Apply Link'] || '').trim().toUpperCase() === 'NSP'
+  ? 'https://scholarships.gov.in/'
+  : String(item['Official Website / Apply Link'] || '').trim(),
 
       verificationStatus: String(
         item['Verification Status'] || 'Pending'
