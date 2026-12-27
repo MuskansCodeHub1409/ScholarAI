@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import DeadlineTracker from './DeadlineTracker';
 import './App.css';
 import hero from './assets/hero-illustration.webp';
 import laptop from './assets/readiness-laptop.webp';
@@ -63,6 +64,7 @@ export default function AppRoutes() {
       <Route path="/dashboard" element={<Dashboard />} />
       <Route path="/student-profile" element={currentUser ? <StudentProfile /> : <Navigate to="/login" replace />} />
       <Route path="/scholarships" element={currentUser ? <Scholarships /> : <Navigate to="/login" replace />} />
-    </Routes>
+      <Route path="/deadline-tracker" element={currentUser ? <DeadlineTracker /> : <Navigate to="/login" replace />} />
+</Routes>
   );
 }
